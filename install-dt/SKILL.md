@@ -35,12 +35,19 @@ Use this in CI/CD or when a global install is not possible.
 
 ## Initial setup
 
-After installing, run the setup wizard to connect your Dovetail workspace:
+After installing, run the setup wizard to connect your Dovetail workspace.
+
+1. Go to a dedicated, empty folder (never a code repository). `dt init` saves `dt.json`, which holds keys in plain text, and a `dovetail-workspace` folder there.
+2. Create a key in Dovetail: **Settings → Account → Personal API keys → Create key**. Copy it straight away; it can't be viewed again.
+3. Set the key without showing it on screen, then run the wizard:
 
 ```bash
-export DOVETAIL_API_KEY="your-api-key"  # from your workspace Settings > API
+read -s DOVETAIL_API_KEY   # paste the key and press Enter; nothing appears
+export DOVETAIL_API_KEY
 dt init
 ```
+
+Never paste the key into a chat. On Windows, see Step 4 of the `migrate-to-dovetail` skill for the PowerShell equivalent.
 
 `dt init` configures your workspace URL and API key, then walks you through adding your first data source.
 
